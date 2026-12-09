@@ -1,0 +1,81 @@
+{
+  "original": {
+    "cols": 129,
+    "rows": 34,
+    "content_pixels": [
+      1806,
+      1054
+    ],
+    "cell_pixels": [
+      14.0,
+      31.0
+    ]
+  },
+  "ultra": {
+    "cols": 362,
+    "rows": 95,
+    "content_pixels": [
+      1810,
+      1045
+    ],
+    "cell_pixels": [
+      5.0,
+      11.0
+    ]
+  },
+  "low": {
+    "cols": 151,
+    "rows": 39,
+    "content_pixels": [
+      1812,
+      1053
+    ],
+    "cell_pixels": [
+      12.0,
+      27.0
+    ]
+  },
+  "balanced": {
+    "cols": 226,
+    "rows": 55,
+    "content_pixels": [
+      1808,
+      1045
+    ],
+    "cell_pixels": [
+      8.0,
+      19.0
+    ]
+  },
+  "high": {
+    "cols": 302,
+    "rows": 75,
+    "content_pixels": [
+      1812,
+      1050
+    ],
+    "cell_pixels": [
+      6.0,
+      14.0
+    ]
+  },
+  "extreme": {
+    "cols": 362,
+    "rows": 95,
+    "content_pixels": [
+      1810,
+      1045
+    ],
+    "cell_pixels": [
+      5.0,
+      11.0
+    ]
+  },
+  "q_exact_zoom_restored": true,
+  "ctrl_c_exact_zoom_restored": true,
+  "keep_font": true,
+  "suspend_resume": true,
+  "shared_tabs_font_unchanged": true,
+  "one_os_window": true,
+  "user_configs_unchanged": true
+}

@@ -1,0 +1,62 @@
+{
+  "archetypes": [
+    "observer",
+    "parasite",
+    "blind",
+    "hidden",
+    "broken",
+    "dead",
+    "colony",
+    "false-eye",
+    "hybrid"
+  ],
+  "cell_width_over_height": 0.49000000953674316,
+  "cols": 80,
+  "detail": "high",
+  "details": [
+    "low",
+    "balanced",
+    "high",
+    "extreme"
+  ],
+  "eco": true,
+  "events": [
+    "stare",
+    "awakening",
+    "intruder",
+    "infection",
+    "fracture",
+    "silence",
+    "wrong-blink",
+    "impostor",
+    "witness",
+    "nest",
+    "refusal",
+    "watcher-behind",
+    "pulse",
+    "hollow",
+    "migration"
+  ],
+  "font_pt_in_own_kitty": 4.0,
+  "fps_limit": 36,
+  "global_cursor": true,
+  "hyprland_ipc": true,
+  "local_mouse": "SGR 1006",
+  "profile": "nightmare",
+  "profiles": [
+    "lurker",
+    "organism",
+    "nightmare",
+    "abyss",
+    "colony",
+    "minimal"
+  ],
+  "reference_color": "RGB foreground",
+  "rows": 24,
+  "shared_events": false,
+  "strict_ascii": false,
+  "sync": true,
+  "term": "dumb",
+  "wayland": true,
+  "window_tag_supported": false
+}

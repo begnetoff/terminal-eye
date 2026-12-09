@@ -1,0 +1,38 @@
+[
+  {
+    "family": "JetBrainsMono Nerd Font",
+    "font_file": "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf",
+    "approx_pixels": 8,
+    "monospace_advance": 4.797,
+    "braille_advance": 4.797,
+    "braille_mask_pixels": [
+      5,
+      10
+    ],
+    "pixels_over_60": 27
+  },
+  {
+    "family": "Adwaita Mono",
+    "font_file": "/usr/share/fonts/Adwaita/AdwaitaMono-Regular.ttf",
+    "approx_pixels": 8,
+    "monospace_advance": 4.797,
+    "braille_advance": 4.797,
+    "braille_mask_pixels": [
+      5,
+      8
+    ],
+    "pixels_over_60": 12
+  },
+  {
+    "family": "Noto Sans Symbols 2",
+    "font_file": "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf",
+    "approx_pixels": 8,
+    "monospace_advance": 4.797,
+    "braille_advance": 5.594,
+    "braille_mask_pixels": [
+      6,
+      8
+    ],
+    "pixels_over_60": 8
+  }
+]

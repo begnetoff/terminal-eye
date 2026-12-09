@@ -1,0 +1,9 @@
+/target/
+/dist/
+/.toolchain/
+__pycache__/
+*.pyc
+
+# Local desktop captures produced by the Kitty QA tools.
+/examples/kitty.png
+/examples/overhaul/

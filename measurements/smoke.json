@@ -1,0 +1,1 @@
+{"pty": "follow, close, ASCII, transparency, hotkeys, resize, Escape, SIGINT, SIGTERM, SIGHUP", "cluster": {"clients": 10, "first_broker": 71607, "replacement_broker": 71612, "opt_in_event_and_blink": true, "solo_peer_isolated": true, "socket_removed": true}}
