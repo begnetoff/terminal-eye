@@ -1,14 +1,14 @@
 # EYE — Terminal Eye
 
-Процедурный биологический хоррор для Linux-терминала на Rust. Главный глаз следит за курсором, вокруг него растут другие глаза, а редкие события меняют анатомию и поведение сцены. Рендерер рисует символами ANSI TrueColor. Режим **Ultra** использует сетку из восьми точек Braille на ячейку с одним общим цветом.
+EYE is a procedural biological horror engine for Linux terminals, written in Rust. The central eye follows your cursor, smaller eyes grow around it, and rare events alter the scene's anatomy and behavior. EYE renders terminal characters in ANSI TrueColor. **Ultra** mode uses eight Braille dot positions per cell, all sharing a single color.
 
-![Центральный глаз и тёмная органическая ткань в режиме Ultra](examples/preview.png)
+![Central eye and dark organic tissue in Ultra mode](examples/preview.png)
 
-_Кадр из ANSI-вывода EYE с фиксированным seed._
+_A frame generated from EYE's ANSI output with a fixed seed._
 
-## Быстрый запуск
+## Quick Start
 
-Понадобится Linux и Rust **1.88 или новее**. Kitty нужен для отдельного окна и управления размером шрифта.
+You'll need Linux and Rust **1.88 or newer**. Kitty is required to open a separate window or resize the font from within EYE.
 
 ```bash
 git clone https://github.com/begnetoff/terminal-eye.git
@@ -17,13 +17,13 @@ cargo build --locked --release
 ./target/release/eye
 ```
 
-Открыть отдельное окно Kitty с профилем Abomination и режимом Ultra:
+Open a separate Kitty window with the Abomination profile and Ultra detail.
 
 ```bash
 ./target/release/eye --window --profile abomination --detail ultra
 ```
 
-Прямой запуск поддерживает прежнюю команду `./eye.py --window` через Python 3. Для короткой команды `eye` из любой директории можно создать ссылку на лаунчер в `~/.local/bin`, если этот каталог есть в `PATH`. Запусти из корня репозитория:
+The compatibility launcher, `./eye.py --window`, runs with Python 3. To run `eye` from any directory, create a symlink in `~/.local/bin` and make sure that directory is on your `PATH`. Run these commands from the repository root.
 
 ```bash
 mkdir -p "$HOME/.local/bin"
@@ -31,36 +31,36 @@ ln -s "$PWD/eye.py" "$HOME/.local/bin/eye"
 eye
 ```
 
-Команда `eye` через ссылку выбирает Abomination и Ultra. Прямой запуск бинарника и вызов `./eye.py` используют настройки `eye.conf`. Явные аргументы меняют стартовые значения.
+The `eye` symlink starts with Abomination and Ultra. Running the binary or `./eye.py` directly uses the defaults in `eye.conf`. Command-line options override these settings.
 
-## Управление
+## Controls
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| `D` | Цикл детализации **Low → Balanced → High → Extreme → Ultra** |
-| `P` | Переключить визуальный профиль |
-| `R` | Переключить обычные символы и Braille Microdot |
-| `+` / `-` | Изменить шрифт на 1 пункт в совместимом окне Kitty |
-| `H` / `h` | Повысить или снизить интенсивность хоррора |
-| Пробел / щелчок по главному глазу | Моргнуть |
-| Щелчок по малому глазу | Закрыть его |
-| `F` / `S` | Пауза / статистика |
-| `?` | Показать подсказку |
-| `Q`, `Esc` или `Ctrl+C` | Выйти и восстановить настройки терминала |
+| `D` | Cycle through **Low → Balanced → High → Extreme → Ultra** |
+| `P` | Switch visual profiles |
+| `R` | Switch between regular characters and Braille Microdot |
+| `+` / `-` | Change the font size by 1 pt in a compatible Kitty window |
+| `H` / `h` | Increase or decrease horror intensity |
+| Space / click the central eye | Make the central eye blink |
+| Click a smaller eye | Close it |
+| `F` / `S` | Pause or toggle statistics |
+| `?` | Show keyboard shortcuts |
+| `Q`, `Esc`, or `Ctrl+C` | Quit and restore terminal settings |
 
-Горячие клавиши используют латинскую раскладку. В совместимом окне Kitty `D` меняет кегль вместе с пресетом. В остальных терминалах меняются детализация и способ рендеринга, а кегль задаёт сам терминал. `--keep-font` сохраняет текущий размер шрифта.
+Shortcuts use a Latin keyboard layout. In a compatible Kitty window, `D` changes both the detail preset and the font size. Other terminals manage their own font size. Use `--keep-font` to preserve the current font size.
 
-| Уровень | Кегль Kitty | Рендерер |
+| Detail level | Kitty font size | Renderer |
 |---|---:|---|
-| Low | 10 pt | Обычные символы |
-| Balanced | 7 pt | Обычные символы |
-| High | 5 pt | Обычные символы |
-| Extreme | 4 pt | Обычные символы |
+| Low | 10 pt | Regular characters |
+| Balanced | 7 pt | Regular characters |
+| High | 5 pt | Regular characters |
+| Extreme | 4 pt | Regular characters |
 | Ultra | 4 pt | Braille Microdot 2×4 |
 
-## Режимы и настройки
+## Profiles and Settings
 
-Профили включают `nightmare`, `abomination`, `organism`, `lurker`, `abyss`, `colony` и `minimal`. В [eye.conf](eye.conf) задаются профиль, детализация, палитра, частота событий и другие настройки. Для отдельного файла есть `--config PATH` или `EYE_CONFIG`.
+The available profiles are `nightmare`, `abomination`, `organism`, `lurker`, `abyss`, `colony`, and `minimal`. Edit [eye.conf](eye.conf) to set the profile, detail level, palette, event frequency, and other options. To use another configuration file, pass `--config PATH` or set `EYE_CONFIG`.
 
 ```bash
 ./target/release/eye --profile minimal --detail low --ascii
@@ -70,54 +70,54 @@ eye
 ./target/release/eye --help
 ```
 
-На Hyprland глобальный курсор и межоконная синхронизация используют локальный Unix-сокет. В остальных окружениях доступно движение мыши в пределах терминала. Флаги `--no-global-cursor` и `--no-sync` отключают соответствующие возможности, `--sync-events` включает передачу редких событий между согласившимися экземплярами.
+On Hyprland, desktop-wide cursor tracking and synchronization between windows use a local Unix socket. In other environments, EYE tracks the mouse within the terminal. `--no-global-cursor` and `--no-sync` turn off the respective features. `--sync-events` lets participating instances share rare events.
 
 <details>
-<summary>Список событий</summary>
+<summary>Event list</summary>
 
-Частота событий зависит от профиля. Для проверки любое событие можно вызвать через `--event`.
+Event frequency depends on the profile. Use `--event` to trigger any event on demand.
 
-| Событие | Изменение сцены |
+| Event | What happens |
 |---|---|
-| `stare` | Пауза, затем направленный прямо на зрителя взгляд |
-| `awakening` | Волна пробуждающихся глаз |
-| `intruder` | Срез огромной глазницы за главным глазом |
-| `infection` | Внутри радужки формируется самостоятельный глаз |
-| `fracture` | Зрачок распадается на движущиеся части |
-| `silence` | Глаза закрываются, остаются рефлексы и ткань |
-| `wrong-blink` | При моргании на мгновение виден чужой глаз |
-| `impostor` | Один из глаз перенимает движения, зрачок и моргание главного |
-| `witness` | Едва видимый глаз в углу однажды резко меняет направление |
-| `nest` | В одной области ткани растёт группа глаз |
-| `refusal` | Главный глаз отворачивается от курсора, периферия продолжает следить |
-| `watcher-behind` | За радужкой проступает встречный взгляд |
-| `pulse` | По векам проходит волна сокращений |
-| `hollow` | Радужка мутнеет, глубокий зрачок медленно расширяется |
-| `migration` | Существо исчезает в одном окне и появляется в другом при включённом `--sync-events` у обоих |
-| `impossible-blink` | Моргающее веко на короткое время открывает чужую анатомию |
-| `internal-observer` | Независимый внутренний наблюдатель в зрачке |
-| `horizon` | Часть огромной глазницы за пределами стекла |
-| `wrong-direction` | Общая фиксация в сторону, не связанную с курсором |
-| `retreat` | Глаза уходят в темноту и закрываются |
-| `second-layer` | Из глубины проступает складчатая мембрана |
-| `replacement` | Закрытие, после которого меняются отдельные внутренние признаки |
-| `inward-gaze` | Смещённая радужка и диагональная внутренняя мембрана |
-| `nesting` | Колония мелких глаз у складки главного века |
-| `dead-reflection` | Неподвижный взгляд, перемещающийся блик |
-| `unblinking` | Длительная фиксация, сухость и неправильный финальный морг |
-| `pupil-fracture` | Независимые участки зрачка, внутренние разрывы |
-| `false-darkness` | Затемнение и постепенно открывающиеся дальние глаза |
-| `imitation` | Глаза повторяют взгляд с рассинхронизацией |
-| `slow-turn` | Медленное прямое наблюдение |
-| `absence` | Исчезновение глаза и реагирующая ткань |
-| `organism` | Коллективное поведение с проявлением связей |
-| `anatomical-paradox` | Открытый глаз внутри закрывающегося века |
-| `deep-pupil` | Вложенные внутренние структуры и глубина зрачка |
-| `peripheral-entity` | Частично видимая сущность сбоку, реакция других глаз |
+| `stare` | A pause ends with a stare straight at the viewer |
+| `awakening` | A wave of eyes wakes up |
+| `intruder` | Part of an enormous eye socket appears behind the central eye |
+| `infection` | An independent eye forms inside the iris |
+| `fracture` | The pupil splits into moving pieces |
+| `silence` | The eyes close, leaving glimpses of reflections and tissue |
+| `wrong-blink` | A strange eye flashes into view during a blink |
+| `impostor` | One eye copies the central eye's movements, pupil, and blinks |
+| `witness` | A faint eye in the corner makes a single sudden shift in its gaze |
+| `nest` | A cluster of eyes grows in one patch of tissue |
+| `refusal` | The central eye turns away from the cursor while the peripheral eyes keep tracking it |
+| `watcher-behind` | Another gaze emerges behind the iris |
+| `pulse` | A wave of contractions travels across the eyelids |
+| `hollow` | The iris clouds over and the pupil deepens and slowly dilates |
+| `migration` | A creature vanishes from one window and appears in another when both use `--sync-events` |
+| `impossible-blink` | A blinking eyelid briefly reveals unfamiliar anatomy |
+| `internal-observer` | An independent observer appears inside the pupil |
+| `horizon` | Part of an immense eye socket appears beyond the glass |
+| `wrong-direction` | The eyes fixate together in a direction unrelated to the cursor |
+| `retreat` | The eyes recede into darkness and close |
+| `second-layer` | A folded membrane emerges from deeper layers |
+| `replacement` | An eye closes and reopens with subtle changes to its internal features |
+| `inward-gaze` | The iris shifts as a diagonal membrane appears inside the eye |
+| `nesting` | A colony of small eyes grows by a fold in the central eyelid |
+| `dead-reflection` | The eye stays fixed while a reflection moves across it |
+| `unblinking` | A prolonged stare dries the eye and ends in an unnatural blink |
+| `pupil-fracture` | The pupil tears into sections that move independently |
+| `false-darkness` | The scene dims and distant eyes gradually open |
+| `imitation` | The eyes copy one another's gaze with staggered timing |
+| `slow-turn` | The eye slowly turns to look straight ahead |
+| `absence` | An eye vanishes and the surrounding tissue reacts |
+| `organism` | The eyes act together and the connections between them become visible |
+| `anatomical-paradox` | An open eye appears inside a closing eyelid |
+| `deep-pupil` | Nested structures give the pupil an unusual sense of depth |
+| `peripheral-entity` | A creature appears partly at the edge of the scene and the other eyes react |
 
 </details>
 
-## Разработка
+## Development
 
 ```bash
 cargo fmt --check
@@ -126,4 +126,4 @@ cargo test --locked
 cargo build --locked --release
 ```
 
-[Архитектура](ARCHITECTURE.md) · [Замеры и ограничения](MEASUREMENTS.md)
+[Architecture](ARCHITECTURE.md) · [Benchmarks and limitations](MEASUREMENTS.md)
